@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR — Открыть сайт на телефоне</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background:#000; color:#fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+    .wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .card { text-align: center; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; max-width: 560px; width: 100%; }
+    h1 { font-size: 20px; letter-spacing: .06em; font-weight: 700; margin: 0 0 16px; }
+    .qr { width: 320px; height: 320px; max-width: 90vw; max-height: 90vw; border-radius: 12px; display: block; margin: 0 auto 16px; background:#111; }
+    .url { font-size: 16px; margin: 8px 0 0; word-break: break-all; }
+    .url a { color: #61dafb; text-decoration: none; }
+    .url a:hover { text-decoration: underline; }
+    .note { color: #aaaaaa; font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <h1>Сканируйте QR, чтобы открыть сайт</h1>
+      <img id="qr-img" class="qr" src="" alt="QR" />
+      <p class="url"><a id="qr-url" href="#"></a></p>
+      <p class="note">Телефон и ПК должны быть в одной Wi‑Fi сети.</p>
+      <p class="note" id="tip" style="display:none;">Если QR не сгенерировался, откройте вручную адрес выше.</p>
+      <script>
+        (function() {
+          const img = document.getElementById('qr-img');
+          const link = document.getElementById('qr-url');
+          const tip = document.getElementById('tip');
+          const fallbackUrl = window.location.origin;
+
+          function setUrl(url) {
+            try {
+              link.textContent = url;
+              link.href = url;
+              const qrApi = 'https://api.qrserver.com/v1/create-qr-code/?size=512x512&margin=1&data=' + encodeURIComponent(url);
+              img.src = qrApi;
+              img.alt = 'QR для ' + url;
+            } catch (e) {
+              console.warn('Failed to set QR URL:', e);
+            }
+          }
+
+          fetch('/api/server-info')
+            .then(r => r.json())
+            .then(data => {
+              if (data && data.success && data.url) {
+                setUrl(data.url);
+              } else {
+                setUrl(fallbackUrl);
+                tip.style.display = 'block';
+              }
+            })
+            .catch(() => {
+              setUrl(fallbackUrl);
+              tip.style.display = 'block';
+            });
+        })();
+      </script>
+      </div>
+    </div>
+  </body>
+</html>

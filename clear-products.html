@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Products & Storage Info</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            padding: 50px;
+            text-align: center;
+        }
+        button {
+            background: #FF6B00;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #ff5500;
+        }
+        .info {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;  
+            max-width: 600px;
+        }
+        .size {
+            color: #FF6B00;
+            font-weight: bold;
+        }
+        .storage-bar {
+            width: 100%;
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .storage-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FF6B00, #ff5500);
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <h1>Управление хранилищем</h1>
+    <div class="info">
+        <h2>Информация о хранилище</h2>
+        <p>Используемое пространство: <span id="storage-used" class="size">Загрузка...</span></p>
+        <p>Доступное пространство: <span id="storage-quota" class="size">Загрузка...</span></p>
+        <div class="storage-bar">
+            <div class="storage-fill" id="storage-fill"></div>
+        </div>
+        <p>Процент использования: <span id="storage-percent" class="size">Загрузка...</span></p>
+        <p>Количество продуктов: <span id="product-count" class="size">Загрузка...</span></p>
+        <p>Размер данных в localStorage: <span id="local-size" class="size">Загрузка...</span></p>
+    </div>
+    
+    <button onclick="clearAllProducts()">Очистить все продукты</button>
+    <button onclick="clearOldProducts()">Удалить продукты без изображений</button>
+    <button onclick="window.location.href='admin.html'">Вернуться в админку</button>
+    
+    <script src="db.js"></script>
+    <script>
+        const db = window.productDB;
+        
+        async function calculateStorageSize() {
+            try {
+                // Get IndexedDB storage info
+                const dbInfo = await db.getDatabaseInfo();
+                if (dbInfo) {
+                    const usedMB = (dbInfo.usage / 1024 / 1024).toFixed(2);
+                    const quotaMB = (dbInfo.quota / 1024 / 1024).toFixed(2);
+                    
+                    document.getElementById('storage-used').textContent = `${usedMB} MB`;
+                    document.getElementById('storage-quota').textContent = `${quotaMB} MB`;
+                    document.getElementById('storage-percent').textContent = `${dbInfo.percentUsed.toFixed(2)}%`;
+                    document.getElementById('storage-fill').style.width = `${Math.min(dbInfo.percentUsed, 100)}%`;
+                }
+                
+                // Get products count from IndexedDB
+                const products = await db.getAllProducts();
+                document.getElementById('product-count').textContent = products.length;
+                
+                // Also check localStorage size for comparison
+                const localProducts = localStorage.getItem('products');
+                if (localProducts) {
+                    const sizeInBytes = new Blob([localProducts]).size;
+                    const sizeInKB = (sizeInBytes / 1024).toFixed(2);
+                    const sizeInMB = (sizeInBytes / 1024 / 1024).toFixed(2);
+                    
+                    if (sizeInBytes > 1024 * 1024) {
+                        document.getElementById('local-size').textContent = `${sizeInMB} MB`;
+                    } else {
+                        document.getElementById('local-size').textContent = `${sizeInKB} KB`;
+                    }
+                } else {
+                    document.getElementById('local-size').textContent = '0 KB';
+                }
+            } catch (error) {
+                console.error('Error calculating storage:', error);
+                // Fallback to localStorage only
+                const products = localStorage.getItem('products');
+                if (products) {
+                    const sizeInBytes = new Blob([products]).size;
+                    const sizeInKB = (sizeInBytes / 1024).toFixed(2);
+                    const sizeInMB = (sizeInBytes / 1024 / 1024).toFixed(2);
+                    
+                    const productList = JSON.parse(products);
+                    document.getElementById('product-count').textContent = productList.length;
+                    
+                    if (sizeInBytes > 1024 * 1024) {
+                        document.getElementById('local-size').textContent = `${sizeInMB} MB`;
+                    } else {
+                        document.getElementById('local-size').textContent = `${sizeInKB} KB`;
+                    }
+                } else {
+                    document.getElementById('local-size').textContent = '0 KB';
+                    document.getElementById('product-count').textContent = '0';
+                }
+            }
+        }
+        
+        async function clearAllProducts() {
+            if (confirm('Вы уверены, что хотите удалить ВСЕ продукты?')) {
+                try {
+                    // Clear IndexedDB
+                    await db.clearAllProducts();
+                    // Clear localStorage
+                    localStorage.removeItem('products');
+                    alert('Все продукты удалены!');
+                    await calculateStorageSize();
+                } catch (error) {
+                    console.error('Error clearing products:', error);
+                    alert('Ошибка при удалении продуктов');
+                }
+            }
+        }
+        
+        async function clearOldProducts() {
+            try {
+                const products = await db.getAllProducts();
+                const filtered = products.filter(p => p.image && p.image.length > 0);
+                
+                // Save filtered products
+                await db.saveAllProducts(filtered);
+                localStorage.setItem('products', JSON.stringify(filtered));
+                
+                alert(`Удалено ${products.length - filtered.length} продуктов без изображений`);
+                await calculateStorageSize();
+            } catch (error) {
+                console.error('Error filtering products:', error);
+                // Fallback to localStorage
+                const products = localStorage.getItem('products');
+                if (products) {
+                    const productList = JSON.parse(products);
+                    const filtered = productList.filter(p => p.image && p.image.length > 0);
+                    localStorage.setItem('products', JSON.stringify(filtered));
+                    alert(`Удалено ${productList.length - filtered.length} продуктов без изображений`);
+                    await calculateStorageSize();
+                }
+            }
+        }
+        
+        // Initialize database and calculate on load
+        db.init().then(() => {
+            calculateStorageSize();
+        });
+    </script>
+</body>
+</html>

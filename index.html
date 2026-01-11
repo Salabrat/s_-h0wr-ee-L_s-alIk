@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Александр Смирнов - UI/UX Designer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="bg"></div>
+        <div class="loader-container">
+            <div class="smile-loader">
+                <img src="loading/smilecontur1.png" alt="Loading contour" class="smile-contour">
+                <div class="smile-fill-wrapper">
+                    <img src="loading/smile1.png" alt="Loading fill" class="smile-fill">
+                </div>
+            </div>
+            <div class="loading-text">
+                <span class="loading-text-words">L</span>
+                <span class="loading-text-words">0</span>
+                <span class="loading-text-words">4</span>
+                <span class="loading-text-words">$</span>
+                <span class="loading-text-words">1</span>
+                <span class="loading-text-words">%</span>
+                <span class="loading-text-words">6</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Branding -->
+    <div class="brand-header">
+        <div class="logo appear-on-load">
+            <span class="logo-icon">◉</span>
+            <span class="logo-text">SUP BRO</span>
+        </div>
+        <div class="nav-buttons">
+            <a href="admin.html" class="admin-link">[ АДМИН ]</a>
+            <button class="menu-btn">[ МЕНЮ ]</button>
+        </div>
+    </div>
+
+    <!-- Fullscreen Menu Overlay -->
+    <div id="menu-overlay" aria-hidden="true">
+        <div class="bg"></div>
+        <div class="menu-overlay-inner">
+            <div class="menu-overlay-top">
+                <div class="menu-credits">$B$B$B$B$B$B</div>
+                <button class="menu-close" aria-label="Close menu">[ CLOSE ]</button>
+            </div>
+            <nav class="menu-links" aria-label="Main menu">
+                <a class="menu-link" href="https://dribbble.com" target="_blank" rel="noopener">DRIBBBLE</a>
+                <a class="menu-link" href="https://www.linkedin.com" target="_blank" rel="noopener">LINKEDIN</a>
+                <a class="menu-link" href="#contact">CONTACT</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="name-first appear-on-load">$alikMadeIT</span>
+            </h1>
+            <p class="hero-subtitle"><span class="subtitle-main">UI/UX ДИЗАЙНЕР &amp; ЦИФРОВОЙ ЭКСПЕРТ</span> <span class="location"><span class="subtitle-main">МОСКВА</span></span></p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <h2 class="section-title appear-on-load">ИЗБРАННЫЕ ПРОЕКТЫ</h2>
+        <div class="projects-grid">
+            <!-- Project Card 1 -->
+            <div class="project-card" data-category="ВЕБ-ДИЗАЙН">
+                <div class="project-tag">FRAMER WEBSITE</div>
+                <div class="project-preview">
+                    <div class="preview-content">
+                        <div class="preview-mockup">
+                            <div class="mockup-header">
+                                <span class="brand-logo">Indy AI</span>
+                                <nav class="mockup-nav">
+                                    <span>Powered by</span>
+                                    <span>● LUMIRA</span>
+                                </nav>
+                            </div>
+                            <div class="mockup-body">
+                                <h3>Пусть работа найдет вас</h3>
+                                <p>Indy AI оптимизирует поиск вакансий через ваш существующий профиль, анализируя вашу карьеру для идеальных совпадений</p>
+                                <button class="mockup-btn">Начать</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Indy AI</h3>
+                        <p>Платформа для поиска работы с AI</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Card 2 -->
+            <div class="project-card gradient-card" data-category="БРЕНДИНГ">
+                <div class="project-tag">FRAMER WEBSITE</div>
+                <div class="project-preview">
+                    <div class="preview-gradient">
+                        <div class="gradient-content">
+                            <h3 class="gradient-title">BUILD<br>ON<br>ANY<br>AXIS</h3>
+                        </div>
+                        <div class="laptop-mockup">
+                            <div class="laptop-screen"></div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>o.xyz</h3>
+                        <p>Креативное агентство нового поколения</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Card 3 -->
+            <div class="project-card" data-category="UI ДИЗАЙН">
+                <div class="project-tag">FRAMER WEBSITE</div>
+                <div class="project-preview">
+                    <div class="preview-content blue-theme">
+                        <div class="preview-mockup">
+                            <div class="mockup-header">
+                                <span class="brand-logo">WEB DESIGN</span>
+                            </div>
+                            <div class="mockup-body centered">
+                                <h3 class="large-title">WE<br>DESIGN</h3>
+                                <p>Создаем цифровые впечатления</p>
+                                <button class="mockup-btn dark">Узнать больше</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Goodcode</h3>
+                        <p>Студия веб-разработки</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Card 4 -->
+            <div class="project-card" data-category="ПРОДУКТ">
+                <div class="project-tag">FRAMER WEBSITE</div>
+                <div class="project-preview">
+                    <div class="preview-content minimal-theme">
+                        <div class="preview-mockup">
+                            <div class="mockup-window">
+                                <div class="window-header">
+                                    <div class="window-controls">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                    <span class="window-title">◉ CIMENTO</span>
+                                </div>
+                                <div class="mockup-body">
+                                    <h3 class="security-title">AI-POWERED<br>SECURITY DEFENSE</h3>
+                                    <p>Передовая система защиты на основе AI для предотвращения киберугроз в реальном времени</p>
+                                    <button class="mockup-btn outline">Подробнее</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Cimento AI</h3>
+                        <p>Платформа кибербезопасности</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scrolling Product Carousel -->
+    <section class="product-carousel" id="product-carousel" aria-label="Product images carousel">
+        <div class="carousel-viewport">
+            <div class="carousel-track"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="services-container">
+            <p class="services-label">Services</p>
+            <div class="services-list">
+                <div class="service-item" data-animation="slide-up">
+                    <span>UI / UX</span>
+                </div>
+                <div class="service-item" data-animation="slide-up">
+                    <span>DESIGN SYSTEMS</span>
+                </div>
+                <div class="service-item" data-animation="slide-up">
+                    <span>PRODUCT DESIGN</span>
+                </div>
+                <div class="service-item" data-animation="slide-up">
+                    <span>Web / Mobile Apps</span>
+                </div>
+                <div class="service-item" data-animation="slide-up">
+                    <span>Web Design</span>
+                </div>
+                <div class="service-item" data-animation="slide-up">
+                    <span>Web Development</span>
+                </div>
+                <div class="service-item" data-animation="slide-up">
+                    <span>Branding</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <h2 class="section-title appear-on-load">ДАВАЙТЕ РАБОТАТЬ ВМЕСТЕ</h2>
+            <div class="contact-content">
+                <p class="contact-text">
+                    Открыт для новых проектов и сотрудничества
+                </p>
+                <div class="contact-links">
+                    <a href="mailto:hello@smirnov.design" class="contact-link">
+                        <span class="link-icon">✉</span>
+                        hello@smirnov.design
+                    </a>
+                    <a href="#" class="contact-link" id="telegram-contact-link">
+                        <span class="link-icon">◉</span>
+                        Telegram
+                    </a>
+                    <a href="#" class="contact-link">
+                        <span class="link-icon">◐</span>
+                        Behance
+                    </a>
+                    <a href="#" class="contact-link">
+                        <span class="link-icon">◑</span>
+                        Dribbble
+                    </a>
+                </div>
+                <button class="cta-button">
+                    <span>НАЧАТЬ ПРОЕКТ</span>
+                    <span class="arrow">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p class="copyright">© 2024 АЛЕКСАНДР СМИРНОВ. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</p>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="db.js"></script>
+    <script src="api-client.js"></script>
+    <script src="loading-animation.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

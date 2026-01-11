@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <link rel="stylesheet" href="product-styles-new.css">
+    <!-- Critical inline CSS for loading overlay to avoid FOUC -->
+    <style>
+      .loading-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 1; transition: opacity 0.3s ease; }
+      .loading-overlay.hidden { opacity: 0; pointer-events: none; }
+      .loader { width: 50px; height: 50px; border: 3px solid rgba(255,255,255,0.2); border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <!-- Page loading overlay to cover placeholders until data renders -->
+    <div class="loading-overlay">
+        <div class="loader"></div>
+    </div>
+    <!-- Header -->
+    <header class="product-header">
+        <nav class="product-nav">
+            <a href="index.html" class="back-link">
+                <span class="back-arrow">←</span>
+                <span>GO BACK</span>
+            </a>
+            <button class="menu-btn">MENU</button>
+        </nav>
+    </header>
+
+    <!-- Main Product Section -->
+    <main class="product-main">
+        <div class="product-container">
+            <!-- Left Side - Product Info -->
+            <div class="product-left">
+                <div class="product-header-info">
+                    <h1 class="product-title">Indy AI</h1>
+                    <p class="product-subtitle">Framer Site & Identity</p>
+                </div>
+                
+                <div class="product-tag-container">
+                    <span class="product-tag">NEW WEBSITE</span>
+                </div>
+                
+                <div class="product-description">
+                    <h2>About</h2>
+                    <p>A CURATED & FULLY CUSTOM SITE EXPERIENCE AND IDENTITY FOR CONTRA, HELPING THEM FIND THEIR VOICE IN THE CURRENT ECONOMY AND HELP THEIR BRAND NEW FEATURES. THE GOAL WAS TO CREATE AN IDENTITY AND SITE THAT FELT APPROACHABLE, MODERN YET STILL CREATIVE. MAKING IT FEEL INVITING ACROSS THEIR WHOLE PLATFORM.</p>
+                    <p>ALONG WITH BUILDING THEIR BRAND, I HELPED THEM BUILD THEIR CUSTOM FRAMER SITE THROUGH SCROLL AND ANIMATIONS. A SEAMLESS TEAM THROUGH WEEKLY EXPERIENCE, AND SEAMLESS CONVERSATIONS.</p>
+                </div>
+            </div>
+            
+            <!-- Right Side - Product Showcase -->
+            <div class="product-right">
+                <div class="product-showcase">
+                    <div class="showcase-main">
+                        <!-- Main showcase content -->
+                        <div class="showcase-card powered-by">
+                            <span class="powered-label">Powered by</span>
+                            <h3 class="showcase-logo">◆ contra</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="showcase-grid">
+                        <div class="showcase-item">
+                            <h3>Let work find you</h3>
+                            <p>Indy AI quietly discovers opportunities through your existing network.</p>
+                            <p>Indy AI quietly discovers opportunities through your existing network.</p>
+                            <button class="cta-button">→ LEARN MORE</button>
+                        </div>
+                        
+                        <div class="showcase-item dark">
+                            <h3>Multiply your momentum</h3>
+                            <p>Grow your people, flex your reputation, and let your best clients independently bring reach, you unlock opportunities.</p>
+                            <p>Everyone you've worked across alone. Everyone in your network.</p>
+                        </div>
+                        
+                        <div class="showcase-item split">
+                            <div class="split-left">
+                                <h4>Less scrolling, more signal</h4>
+                                <p>Stop doomscrolling, start doing. Skip the feed fatigue, hop on jobs faster from the opportunities you want — quietly, confidently.</p>
+                            </div>
+                            <div class="split-right">
+                                <h4>Always know your next move</h4>
+                                <p>Indy AI acts as your growth coach, helping you stay focused, proactive, and ahead whenever there's an opportunity.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- More Work Section -->
+    <section class="more-work-section">
+        <div class="marquee-container">
+            <div class="marquee-track">
+                <div class="marquee-content">
+                    <span class="marquee-text marquee-text--primary">MORE WORK</span>
+                    <span class="marquee-text marquee-text--gray">DISCOVER</span>
+                    <span class="marquee-text marquee-text--primary">MORE WORK</span>
+                    <span class="marquee-text marquee-text--gray">EXPLORE</span>
+                    <span class="marquee-text marquee-text--primary">MORE WORK</span>
+                    <span class="marquee-text marquee-text--gray">CREATE</span>
+                </div>
+                <div class="marquee-content" aria-hidden="true">
+                    <span class="marquee-text marquee-text--primary">MORE WORK</span>
+                    <span class="marquee-text marquee-text--gray">DISCOVER</span>
+                    <span class="marquee-text marquee-text--primary">MORE WORK</span>
+                    <span class="marquee-text marquee-text--gray">EXPLORE</span>
+                    <span class="marquee-text marquee-text--primary">MORE WORK</span>
+                    <span class="marquee-text marquee-text--gray">CREATE</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="work-grid">
+            <!-- Work items will be dynamically inserted here -->
+        </div>
+    </section>
+
+    <script src="db.js"></script>
+    <script src="api-client.js"></script>
+    <script src="product-new.js"></script>
+</body>
+</html>

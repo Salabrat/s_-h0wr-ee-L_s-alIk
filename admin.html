@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ панель - Управление продуктами</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="api-client.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>Админ панель</h1>
+            <nav class="admin-nav">
+                <a href="index.html" class="nav-link">← Вернуться на сайт</a>
+            </nav>
+        </header>
+
+        <section class="site-settings-section">
+            <h2>Настройки сайта</h2>
+            <form id="site-settings-form" class="site-settings-form">
+                <div class="form-group">
+                    <label for="telegram-url">Ссылка на Telegram</label>
+                    <input type="url" id="telegram-url" name="telegramUrl" placeholder="https://t.me/your_username" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Сохранить настройки</button>
+                </div>
+            </form>
+        </section>
+
+        <main class="admin-main">
+            <section class="product-form-section">
+                <h2>Добавить новый продукт</h2>
+                <form id="product-form" class="product-form">
+                    <div class="form-group">
+                        <label for="product-name">Название продукта *</label>
+                        <input type="text" id="product-name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-description">Описание *</label>
+                        <textarea id="product-description" name="description" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-category">Категория *</label>
+                        <select id="product-category" name="category" required>
+                            <option value="">Выберите категорию</option>
+                            <option value="ВЕБ-ДИЗАЙН">ВЕБ-ДИЗАЙН</option>
+                            <option value="МОБИЛЬНОЕ ПРИЛОЖЕНИЕ">МОБИЛЬНОЕ ПРИЛОЖЕНИЕ</option>
+                            <option value="UI/UX ДИЗАЙН">UI/UX ДИЗАЙН</option>
+                            <option value="БРЕНДИНГ">БРЕНДИНГ</option>
+                            <option value="ПРОДУКТ">ПРОДУКТ</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-tag">Тег (например: FRAMER WEBSITE)</label>
+                        <input type="text" id="product-tag" name="tag" placeholder="FRAMER WEBSITE">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-image">Обложка товара (фото или видео)</label>
+                        <input type="file" id="product-image" name="image" accept="image/*,video/*">
+                        <div id="image-preview" class="image-preview"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-video">Видео товара (необязательно)</label>
+                        <input type="file" id="product-video" name="video" accept="video/*">
+                        <div id="video-preview" class="video-preview"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-additional-images">Дополнительные фото (до 4 штук)</label>
+                        <input type="file" id="product-additional-images" name="additionalImages" accept="image/*" multiple>
+                        <small style="color: var(--text-secondary);">Выберите до 4 фотографий</small>
+                        <div id="additional-images-preview" class="additional-images-preview"></div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-primary">Добавить продукт</button>
+                        <button type="button" class="btn btn-secondary" id="clear-form">Очистить</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="products-list-section">
+                <h2>Список продуктов</h2>
+                <!-- Import/Export controls removed -->
+                <div id="products-list" class="products-list">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Редактировать продукт</h2>
+            <form id="edit-product-form" class="product-form">
+                <input type="hidden" id="edit-product-id">
+                <div class="form-group">
+                    <label for="edit-product-name">Название продукта *</label>
+                    <input type="text" id="edit-product-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-product-description">Описание *</label>
+                    <textarea id="edit-product-description" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-product-category">Категория *</label>
+                    <select id="edit-product-category" required>
+                        <option value="ВЕБ-ДИЗАЙН">ВЕБ-ДИЗАЙН</option>
+                        <option value="МОБИЛЬНОЕ ПРИЛОЖЕНИЕ">МОБИЛЬНОЕ ПРИЛОЖЕНИЕ</option>
+                        <option value="UI/UX ДИЗАЙН">UI/UX ДИЗАЙН</option>
+                        <option value="БРЕНДИНГ">БРЕНДИНГ</option>
+                        <option value="ПРОДУКТ">ПРОДУКТ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-product-tag">Тег</label>
+                    <input type="text" id="edit-product-tag">
+                </div>
+                <div class="form-group">
+                    <label for="edit-product-image">Обложка товара (фото или видео)</label>
+                    <input type="file" id="edit-product-image" accept="image/*,video/*">
+                    <div id="edit-image-preview" class="image-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-product-video">Видео товара (необязательно)</label>
+                    <input type="file" id="edit-product-video" accept="video/*">
+                    <div id="edit-video-preview" class="video-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-product-additional-images">Дополнительные фото (до 4 штук)</label>
+                    <input type="file" id="edit-product-additional-images" accept="image/*" multiple>
+                    <small style="color: var(--text-secondary);">Выберите до 4 фотографий</small>
+                    <div id="edit-additional-images-preview" class="additional-images-preview"></div>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <button type="button" class="btn btn-secondary close-modal">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
